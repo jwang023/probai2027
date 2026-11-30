@@ -153,15 +153,16 @@ svg.i { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round
 .keynote p { font-size: .96rem; }
 .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #fff4dc; color: #92400e; font-size: .78rem; font-weight: 700; letter-spacing: .02em; }
 .speakers { grid-template-columns: 1fr; }
-/* 1, 2 or 3 columns; a last card left alone on its row (7 invited speakers) is centred */
+/* 1, 2 or 3 cards per row; cards left over on the last row are centred */
 @media (min-width: 660px) {
   .speakers { grid-template-columns: repeat(2, 1fr); }
   .speakers > .speaker:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); }
 }
 @media (min-width: 1000px) {
-  .speakers { grid-template-columns: repeat(3, 1fr); }
-  .speakers > .speaker:last-child:nth-child(odd) { grid-column: auto; justify-self: stretch; width: auto; }
-  .speakers > .speaker:last-child:nth-child(3n+1) { grid-column: 2; }
+  .speakers { grid-template-columns: repeat(6, 1fr); }   /* 3 cards per row, each two columns wide */
+  .speakers > .speaker, .speakers > .speaker:last-child:nth-child(odd) { grid-column: span 2; justify-self: stretch; width: auto; }
+  .speakers > .speaker:last-child:nth-child(3n+1) { grid-column: 3 / span 2; }          /* one card left over */
+  .speakers > .speaker:nth-last-child(2):nth-child(3n+1) { grid-column: 2 / span 2; }   /* two cards left over */
 }
 .speaker { text-align: center; padding: 30px 22px; }
 .speaker h3 { font-size: 1.15rem; margin-bottom: 2px; }
